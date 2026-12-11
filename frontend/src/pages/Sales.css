@@ -1,0 +1,674 @@
+
+/* =================================
+   MAIN SALES PAGE
+================================= */
+
+.sales-page {
+  width: 100%;
+  padding: 10px 4px 30px;
+  color: var(--text-color, #26352e);
+}
+
+.sales-heading-row,
+.sales-bills-heading,
+.sales-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+.sales-heading-row {
+  margin-bottom: 24px;
+}
+
+.sales-heading-row h2 {
+  margin: 12px 0 5px;
+  font-size: 25px;
+}
+
+.sales-heading-row p,
+.sales-bills-heading p {
+  margin: 0;
+  color: #84918a;
+  font-size: 13px;
+}
+
+.sales-lock-btn,
+.sales-print-btn {
+  border: 0;
+  border-radius: 8px;
+  padding: 10px 16px;
+  background: var(--primary);
+  color: white;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+/* =================================
+   SALES REPORT CARDS
+================================= */
+
+.sales-report-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.sales-report-card {
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  min-height: 190px;
+  padding: 22px;
+  border: 1px solid #e3e9e5;
+  border-radius: 14px;
+  background: white;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.sales-report-card:hover {
+  border-color: var(--primary);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.07);
+}
+
+.sales-card-icon {
+  font-size: 27px;
+}
+
+.sales-card-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: #26352e;
+}
+
+.sales-card-description {
+  font-size: 13px;
+  color: #84918a;
+  line-height: 1.5;
+}
+
+.sales-card-link {
+  margin-top: auto;
+  color: var(--primary);
+  font-weight: 700;
+  font-size: 13px;
+}
+
+/* =================================
+   BACK BUTTON
+================================= */
+
+.sales-back-btn {
+  border: 0;
+  background: transparent;
+  color: var(--primary);
+  font-weight: 700;
+  cursor: pointer;
+  padding: 6px 0;
+}
+
+/* =================================
+   TOTAL SALES + DATE FILTER ROW
+================================= */
+
+.sales-summary-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  width: 100%;
+  margin-bottom: 20px;
+}
+
+/* DATE FILTER */
+
+.sales-filter {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  margin: 0;
+  flex-shrink: 0;
+}
+
+.sales-filter label {
+  font-weight: 600;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.sales-filter input {
+  border: 1px solid #dce5df;
+  border-radius: 8px;
+  padding: 10px;
+  background: white;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+/* =================================
+   TOTAL SALES CARD
+================================= */
+
+.sales-total-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  background: var(--primary);
+  color: white;
+
+  border-radius: 14px;
+
+  width: auto;
+  flex: 0 1 325px;
+  min-width: 260px;
+
+  min-height: 90px;
+
+  padding: 15px 20px;
+  margin: 0;
+
+  box-sizing: border-box;
+}
+
+.sales-total-card span {
+  font-size: 14px;
+  opacity: 0.85;
+}
+
+.sales-total-card h1 {
+  margin: 5px 0;
+  font-size: 25px;
+}
+
+.sales-total-card small {
+  opacity: 0.8;
+}
+
+.sales-total-icon {
+  width: 45px;
+  height: 45px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.18);
+  font-size: 22px;
+  flex-shrink: 0;
+}
+
+/* =================================
+   SALES STATISTICS
+================================= */
+
+.sales-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 15px;
+  margin-bottom: 24px;
+}
+
+.sales-stat-card {
+  background: white;
+  border: 1px solid #e5ebe7;
+  border-radius: 12px;
+  padding: 19px;
+}
+
+.sales-stat-card span {
+  color: #829088;
+  font-size: 13px;
+}
+
+.sales-stat-card h3 {
+  margin: 10px 0 0;
+  font-size: 21px;
+  color: #26352e;
+}
+
+/* =================================
+   BILLS PANEL
+================================= */
+
+.sales-bills-panel {
+  background: white;
+  border: 1px solid #e5ebe7;
+  border-radius: 13px;
+  overflow: hidden;
+}
+
+.sales-bills-heading {
+  padding: 20px;
+}
+
+.sales-bills-heading h3 {
+  margin: 0 0 6px;
+}
+
+.sales-bills-heading > span {
+  background: var(--secondary);
+  color: var(--primary);
+  border-radius: 20px;
+  padding: 7px 12px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.sales-bills-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* =================================
+   CSV EXPORT
+================================= */
+
+.sales-export-btn {
+  padding: 9px 15px;
+  border: 1px solid var(--primary);
+  border-radius: 8px;
+  background: white;
+  color: var(--primary);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.sales-export-btn:hover:not(:disabled) {
+  background: var(--primary);
+  color: white;
+}
+
+.sales-export-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* =================================
+   SALES TABLE
+================================= */
+
+.sales-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.sales-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 850px;
+}
+
+.sales-table th,
+.sales-table td {
+  padding: 14px 16px;
+  border-top: 1px solid #edf0ee;
+  text-align: left;
+  white-space: nowrap;
+  font-size: 13px;
+}
+
+.sales-table th {
+  background: #f7f9f7;
+  color: #68766e;
+  font-weight: 700;
+}
+
+.bill-number,
+.bill-amount {
+  font-weight: 700;
+  color: #26352e;
+}
+
+/* =================================
+   PAYMENT BADGES
+================================= */
+
+.payment-badge {
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.payment-badge.cash {
+  background: #e5f5e9;
+  color: #247a43;
+}
+
+.payment-badge.upi {
+  background: #e9edff;
+  color: #4059ae;
+}
+
+.payment-badge.card {
+  background: #fff0df;
+  color: #a76a1c;
+}
+
+/* =================================
+   SHOW ORDER BUTTON
+================================= */
+
+.show-order-btn {
+  border: 1px solid var(--primary);
+  color: var(--primary);
+  background: transparent;
+  border-radius: 6px;
+  padding: 7px 10px;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.show-order-btn:hover {
+  background: var(--primary);
+  color: white;
+}
+
+/* =================================
+   EMPTY / ERROR / LOADING
+================================= */
+
+.sales-empty {
+  text-align: center !important;
+  padding: 35px !important;
+  color: #87938c;
+}
+
+.sales-error {
+  margin: 15px 0;
+  padding: 12px;
+  color: #a52b2b;
+  background: #fff0f0;
+  border-radius: 8px;
+}
+
+.sales-loading {
+  padding: 30px;
+  text-align: center;
+  color: #84918a;
+}
+
+/* =================================
+   CUSTOMER BILL - COMPACT LAYOUT
+================================= */
+
+.sales-bill {
+  background: white;
+  color: #222;
+  width: 100%;
+  max-width: 600px;
+  min-height: 380px;
+  height: auto;
+  margin: 10px auto;
+  padding: 18px 22px;
+  border: 1px solid #e5e5e5;
+  border-radius: 10px;
+  box-sizing: border-box;
+}
+
+.bill-heading {
+  text-align: center;
+  padding-bottom: 12px;
+  border-bottom: 1px dashed #ccc;
+}
+
+.bill-heading h2 {
+  margin: 0 0 8px;
+  font-size: 21px;
+}
+
+.bill-heading p {
+  color: #777;
+  font-size: 12px;
+  margin: 6px 0;
+}
+
+.sales-bill-items {
+  border-top: 1px solid #eee;
+  border-bottom: 1px solid #eee;
+}
+
+.bill-info,
+.bill-payment-info {
+  display: flex;
+  justify-content: space-between;
+  padding: 9px 0;
+  font-size: 12px;
+}
+
+.sales-bill-row {
+  display: grid;
+  grid-template-columns: 2fr 0.5fr 1fr 1fr;
+  gap: 6px;
+  padding: 9px 5px;
+  font-size: 11px;
+  border-bottom: 1px solid #eee;
+}
+
+.sales-bill-row span:last-child {
+  text-align: right;
+}
+
+.sales-bill-header {
+  font-weight: 700;
+  background: #f7f7f7;
+}
+
+.bill-total-section {
+  max-width: 280px;
+  margin: 12px 0;
+  margin-left: auto;
+  font-size: 12px;
+}
+
+.bill-total-section > div {
+  display: flex;
+  justify-content: space-between;
+  padding: 5px 0;
+}
+
+.bill-final-total {
+  border-top: 1px solid #bbb;
+  font-size: 16px;
+  font-weight: 800;
+  margin-top: 8px;
+  padding-top: 12px !important;
+}
+
+.bill-payment-info {
+  border-top: 1px dashed #ccc;
+  border-bottom: 1px dashed #ccc;
+}
+
+.bill-thank-you {
+  text-align: center;
+  margin: 10px 0 2px;
+  color: #777;
+  font-size: 11px;
+}
+
+/* =================================
+   BILL PAGE SCROLLBAR
+================================= */
+
+.sales-page:has(.sales-bill) .sales-topbar {
+  margin-bottom: 5px;
+}
+
+.sales-page:has(.sales-bill) {
+  height: auto;
+  min-height: 0;
+  overflow: visible;
+  padding: 5px 4px 15px;
+  box-sizing: border-box;
+}
+
+/* =================================
+   RESPONSIVE - TABLETS
+================================= */
+
+@media (max-width: 900px) {
+
+  .sales-report-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .sales-stats-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+}
+
+/* =================================
+   RESPONSIVE - MOBILE
+================================= */
+
+@media (max-width: 768px) {
+
+  .sales-summary-row {
+    gap: 15px;
+  }
+
+  .sales-total-card {
+    min-width: 0;
+    flex: 1;
+  }
+
+}
+
+@media (max-width: 600px) {
+
+  .sales-report-grid,
+  .sales-stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .sales-heading-row {
+    align-items: flex-start;
+  }
+
+  /* Stack total sales and date filter */
+
+  .sales-summary-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 15px;
+  }
+
+  .sales-total-card {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .sales-filter {
+    justify-content: space-between;
+    flex-wrap: wrap;
+  }
+
+  .sales-bills-heading {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .sales-bills-actions {
+    flex-wrap: wrap;
+  }
+
+  .sales-bill {
+    padding: 12px;
+  }
+
+  .sales-bill-row {
+    font-size: 10px;
+    gap: 3px;
+  }
+
+}
+
+/* =================================
+   PRINT BILL
+================================= */
+
+@media print {
+
+  body * {
+    visibility: hidden;
+  }
+
+  #printable-bill,
+  #printable-bill * {
+    visibility: visible;
+  }
+
+  .sales-page:has(.sales-bill) {
+    height: auto;
+    overflow: visible;
+  }
+
+  #printable-bill {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    max-width: none;
+    border: none;
+    margin: 0;
+    padding: 15px;
+    overflow: visible;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  html,
+  body,
+  #root {
+    height: auto !important;
+    overflow: visible !important;
+  }
+
+  @page {
+    margin: 10mm;
+  }
+
+}
+
+/* =================================
+   GLOBAL SCROLLING
+================================= */
+
+html,
+body {
+  min-height: 100%;
+  height: auto;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+#root {
+  min-height: 100vh;
+  height: auto;
+  overflow: visible;
+}
+
+/* Hide scrollbar when bill is open */
+
+html:has(.sales-bill),
+body:has(.sales-bill) {
+  scrollbar-width: none;
+}
+
+html:has(.sales-bill)::-webkit-scrollbar,
+body:has(.sales-bill)::-webkit-scrollbar {
+  display: none;
+}

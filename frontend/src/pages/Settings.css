@@ -1,0 +1,263 @@
+
+.settings-page {
+  padding: 24px;
+  color: var(--text-primary, #292929);
+}
+
+.settings-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 28px;
+}
+
+.settings-heading h2 {
+  font-size: 25px;
+  font-weight: 700;
+  margin: 0 0 6px;
+}
+
+.settings-heading p,
+.settings-section-heading p {
+  color: var(--text-secondary, #777);
+  font-size: 14px;
+  margin: 0;
+}
+
+.settings-section {
+  max-width: 1000px;
+}
+
+.settings-section-heading {
+  margin-bottom: 18px;
+}
+
+.settings-section-heading h3 {
+  font-size: 18px;
+  margin: 0 0 6px;
+}
+
+.settings-card {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 22px;
+  margin-bottom: 16px;
+  background: var(--card-bg, #fff);
+  border: 1px solid var(--border-color, #e5e5e5);
+  border-radius: 12px;
+}
+
+.settings-card-icon {
+  width: 48px;
+  height: 48px;
+  min-width: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+}
+
+.sales-icon {
+  color: #b17c2e;
+  background: #fbf2e3;
+}
+
+.menu-icon {
+  color: #c04b4b;
+  background: #fcecec;
+}
+
+.settings-card-content {
+  flex: 1;
+}
+
+.settings-card-content h4 {
+  margin: 0 0 7px;
+  font-size: 16px;
+  font-weight: 650;
+}
+
+.settings-card-content p {
+  margin: 0;
+  color: var(--text-secondary, #777);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.settings-reset-button {
+  padding: 10px 17px;
+  border: 1px solid #d65a5a;
+  border-radius: 7px;
+  color: #c44747;
+  background: transparent;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.settings-reset-button:hover {
+  color: #fff;
+  background: #c44747;
+}
+
+.settings-alert {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 15px;
+  margin-bottom: 18px;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+.settings-alert span {
+  flex: 1;
+}
+
+.settings-alert button {
+  display: flex;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.settings-alert.success {
+  color: #267447;
+  background: #eaf7ef;
+}
+
+.settings-alert.error {
+  color: #b53e3e;
+  background: #fff0f0;
+}
+
+.settings-confirm-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(0, 0, 0, 0.48);
+}
+
+.settings-confirm-modal {
+  position: relative;
+  width: 100%;
+  max-width: 430px;
+  padding: 30px;
+  border-radius: 14px;
+  background: var(--card-bg, #fff);
+  box-shadow: 0 15px 50px rgba(0, 0, 0, 0.2);
+  text-align: center;
+}
+
+.settings-confirm-icon {
+  width: 58px;
+  height: 58px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 16px;
+  color: #c44747;
+  background: #fcecec;
+  border-radius: 50%;
+}
+
+.settings-modal-close {
+  position: absolute;
+  top: 13px;
+  right: 13px;
+  display: flex;
+  padding: 5px;
+  border: 0;
+  background: transparent;
+  color: var(--text-secondary, #777);
+  cursor: pointer;
+}
+
+.settings-confirm-modal h3 {
+  margin: 0 0 12px;
+  font-size: 20px;
+}
+
+.settings-confirm-modal p {
+  color: var(--text-secondary, #777);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.settings-confirm-modal .settings-warning-text {
+  color: #c44747;
+  font-weight: 600;
+}
+
+.settings-confirm-actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.settings-cancel-button,
+.settings-confirm-button {
+  min-width: 120px;
+  padding: 11px 16px;
+  border-radius: 7px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.settings-cancel-button {
+  color: var(--text-primary, #333);
+  background: transparent;
+  border: 1px solid var(--border-color, #ddd);
+}
+
+.settings-confirm-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: white;
+  background: #c44747;
+  border: 1px solid #c44747;
+}
+
+.settings-confirm-button:disabled,
+.settings-cancel-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.settings-spinner {
+  animation: settings-spin 1s linear infinite;
+}
+
+@keyframes settings-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 650px) {
+  .settings-page {
+    padding: 16px;
+  }
+
+  .settings-card {
+    align-items: flex-start;
+    flex-wrap: wrap;
+    padding: 16px;
+  }
+
+  .settings-card-content {
+    min-width: calc(100% - 70px);
+  }
+
+  .settings-reset-button {
+    width: 100%;
+  }
+}
