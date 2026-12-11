@@ -79,7 +79,6 @@ def create_table(
 # GET ALL TABLES WITH LIVE STATUS
 # ==========================================
 
-@router.get("/")
 
 @router.get("/")
 def get_tables(
