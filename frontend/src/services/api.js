@@ -1,8 +1,8 @@
-
+﻿
 import axios from "axios";
 
 const api = axios.create({
-  baseURL: "http://127.0.0.1:8000",
+  baseURL: import.meta.env.VITE_API_URL,
   // Do not force Content-Type globally.
   // Axios will automatically handle JSON and FormData.
 });
@@ -48,3 +48,4 @@ export const salesApi = {
 };
 
 export default api;
+

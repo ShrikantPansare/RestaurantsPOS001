@@ -1,8 +1,8 @@
-import { useState } from "react";
+﻿import { useState } from "react";
 import { Upload, Palette, Save } from "lucide-react";
 import api from "../services/api";
 
-const API_URL = "http://127.0.0.1:8000";
+const API_URL = import.meta.env.VITE_API_URL;
 
 export default function Branding({ branding, setBranding, logoVersion, setLogoVersion }) {
   const [uploading, setUploading] = useState(false);
@@ -131,7 +131,7 @@ export default function Branding({ branding, setBranding, logoVersion, setLogoVe
           </label>
 
           <small className="muted-text">
-            PNG, JPG or WEBP · Maximum 3 MB
+            PNG, JPG or WEBP Â· Maximum 3 MB
           </small>
         </section>
 

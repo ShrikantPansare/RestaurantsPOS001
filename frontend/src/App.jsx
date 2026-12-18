@@ -1,4 +1,4 @@
-import { useEffect, useState, useRef } from "react";
+﻿import { useEffect, useState, useRef } from "react";
 import {
   Routes,
   Route,
@@ -246,7 +246,7 @@ function renderPage() {
   if (activePage === "sales") {
     return (
       <div className="unlock-panel">
-        <div className="unlock-icon">🔒</div>
+        <div className="unlock-icon">ðŸ”’</div>
         <h2>Protected Sales & Reports</h2>
         <p>Enter your sales passcode to continue.</p>
 
@@ -322,7 +322,7 @@ function renderPage() {
           restaurantName={branding.restaurant_name}
           logoUrl={
             branding.logo_url
-              ? `http://127.0.0.1:8000${branding.logo_url}?v=${logoVersion}`
+              ? `${import.meta.env.VITE_API_URL}${branding.logo_url}?v=${logoVersion}`
               : null
           }
           onLogout={onLogout}
@@ -465,3 +465,4 @@ export default function App() {
     </Routes>
   );
 }
+

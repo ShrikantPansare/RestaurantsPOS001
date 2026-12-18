@@ -1,4 +1,4 @@
-
+﻿
 import { useEffect, useMemo, useState } from "react";
 import Confetti from "react-confetti";
 
@@ -15,7 +15,7 @@ import {
 
 import api from "../services/api";
 
-const API_ORIGIN = "http://127.0.0.1:8000";
+const API_ORIGIN = import.meta.env.VITE_API_URL;
 
 export default function Order({ table, onBack, onOrderSettled,  businessDate, }) {
   const [categories, setCategories] = useState([]);
@@ -516,8 +516,8 @@ setError("");
       <tr>
         <td>${escapeHtml(item.item_name)}</td>
         <td>${item.quantity}</td>
-        <td>₹${Number(item.unit_price).toFixed(2)}</td>
-        <td>₹${Number(item.line_total).toFixed(2)}</td>
+        <td>â‚¹${Number(item.unit_price).toFixed(2)}</td>
+        <td>â‚¹${Number(item.line_total).toFixed(2)}</td>
       </tr>
     `).join("");
 
@@ -601,21 +601,21 @@ setError("");
           <div class="bill-breakdown">
             <div>
               <span>Subtotal</span>
-              <span>₹${subtotal.toFixed(2)}</span>
+              <span>â‚¹${subtotal.toFixed(2)}</span>
             </div>
             <div>
               <span>Discount</span>
-              <span>- ₹${discountAmount.toFixed(2)}</span>
+              <span>- â‚¹${discountAmount.toFixed(2)}</span>
             </div>
             <div>
               <span>Round Off</span>
-              <span>${roundOff >= 0 ? "+" : "-"} ₹${Math.abs(roundOff).toFixed(2)}</span>
+              <span>${roundOff >= 0 ? "+" : "-"} â‚¹${Math.abs(roundOff).toFixed(2)}</span>
             </div>
           </div>
 
           <div class="total">
             <span>Grand Total</span>
-            <span>₹${total.toFixed(2)}</span>
+            <span>â‚¹${total.toFixed(2)}</span>
           </div>
 
           <div class="footer">
@@ -708,7 +708,7 @@ setError("");
               onClick={() => changeQuantity(item, -1)}
               disabled={saving || savingKot || settling}
             >
-              −
+              âˆ’
             </button>
 
             <strong>{item.quantity}</strong>
@@ -736,7 +736,7 @@ setError("");
           </div>
 
           <strong className="pending-item-price">
-            ₹{Number(item.line_total).toFixed(2)}
+            â‚¹{Number(item.line_total).toFixed(2)}
           </strong>
 
         </div>
@@ -888,7 +888,7 @@ setError("");
                 >
                   <div className="order-food-details">
                     <strong>{item.name}</strong>
-                    <span>₹{Number(item.price).toFixed(2)}</span>
+                    <span>â‚¹{Number(item.price).toFixed(2)}</span>
                   </div>
                 </button>
               ))
@@ -1025,7 +1025,7 @@ setError("");
 
                 <div className="bill-discount-field">
                   <label htmlFor="bill-discount">
-                    Discount (₹)
+                    Discount (â‚¹)
                   </label>
 
                   <input
@@ -1048,7 +1048,7 @@ setError("");
                   <div className="bill-roundoff-label-row">
 
                     <label htmlFor="bill-roundoff">
-                      Round Off (₹)
+                      Round Off (â‚¹)
                     </label>
 
                     <button
@@ -1093,7 +1093,7 @@ setError("");
 
               <div className="bill-grand-total">
                 <span>Total Amount</span>
-                <strong>₹{total.toFixed(2)}</strong>
+                <strong>â‚¹{total.toFixed(2)}</strong>
               </div>
 
             </div>
@@ -1114,9 +1114,9 @@ setError("");
                     }
                     onClick={() => setPaymentMethod(method)}
                   >
-                    {method === "Cash" && "💵"}
-                    {method === "UPI" && "📱"}
-                    {method === "Card" && "💳"}
+                    {method === "Cash" && "ðŸ’µ"}
+                    {method === "UPI" && "ðŸ“±"}
+                    {method === "Card" && "ðŸ’³"}
                     {method === "Other" && ""}
 
                     {method}
@@ -1199,3 +1199,4 @@ setError("");
     </div>
   );
 }
+
