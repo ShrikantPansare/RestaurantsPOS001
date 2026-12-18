@@ -6,6 +6,7 @@ from sqlalchemy import (
     Boolean,
     ForeignKey,
     DateTime,
+    Date,
     Numeric,
     Text,
     CheckConstraint,
@@ -13,9 +14,13 @@ from sqlalchemy import (
     Index
 )
 from sqlalchemy.sql import func
+from datetime import datetime
+from zoneinfo import ZoneInfo
 from sqlalchemy.orm import relationship
 
 from app.database import Base
+def get_ist_time():
+    return datetime.now(ZoneInfo("Asia/Kolkata"))
 
 
 # ==========================================
@@ -28,7 +33,7 @@ class Restaurant(Base):
     id = Column(Integer, primary_key=True, index=True)
 
     name = Column(String(150), nullable=False)
-    capacity = Column(Integer, nullable=True)
+    #capacity = Column(Integer, nullable=True)
 
     logo_path = Column(String(300), nullable=True)
 
@@ -46,7 +51,7 @@ class Restaurant(Base):
 
     created_at = Column(
         DateTime(timezone=True),
-        server_default=func.now()
+        default=get_ist_time,
     )
 
     users = relationship(
@@ -242,13 +247,36 @@ class RestaurantOrder(Base):
         nullable=False
     )
 
-    subtotal = Column(Numeric(10, 2), default=0)
+    subtotal = Column(
+        Numeric(10, 2),
+        default=0,
+        nullable=False
+    )
+    
+    discount = Column(
+        Numeric(10, 2),
+        default=0,
+        nullable=False
+    )
 
-    discount = Column(Numeric(10, 2), default=0)
+    round_off = Column(
+        Numeric(10, 2),
+        default=0,
+        server_default="0.00",
+        nullable=False
+    )
 
-    tax = Column(Numeric(10, 2), default=0)
+    tax = Column(
+        Numeric(10, 2),
+        default=0,
+        nullable=False
+    )
 
-    total = Column(Numeric(10, 2), default=0)
+    total = Column(
+        Numeric(10, 2),
+        default=0,
+        nullable=False
+    )
 
     created_at = Column(
         DateTime(timezone=True),
@@ -269,6 +297,54 @@ class RestaurantOrder(Base):
         Index("ix_order_restaurant_status", "restaurant_id", "status"),
     )
 
+
+
+# ==========================================
+# KOT BATCHES
+# ==========================================
+
+
+class KotBatch(Base):
+    __tablename__ = "kot_batches"
+
+    id = Column(Integer, primary_key=True, index=True)
+
+    restaurant_id = Column(
+        Integer,
+        ForeignKey("restaurants.id", ondelete="CASCADE"),
+        nullable=False,
+        index=True
+    )
+
+    order_id = Column(
+        Integer,
+        ForeignKey("orders.id", ondelete="CASCADE"),
+        nullable=False,
+        index=True
+    )
+
+    kot_number = Column(Integer, nullable=False)
+
+    status = Column(
+        String(20),
+        nullable=False,
+        default="active",
+        server_default="active"
+    )
+
+    created_at = Column(
+        DateTime(timezone=True),
+        default=get_ist_time,
+        nullable=False
+    )
+
+    __table_args__ = (
+        UniqueConstraint(
+            "order_id",
+            "kot_number",
+            name="uq_kot_order_number"
+        ),
+    )
 
 # ==========================================
 # ORDER ITEMS
@@ -299,6 +375,14 @@ class OrderItem(Base):
         nullable=True
     )
 
+    kot_batch_id = Column(
+        Integer,
+        ForeignKey("kot_batches.id"),
+        nullable=True,
+        index=True
+    )
+
+
     # Keep the original item name and price for old bills.
     item_name = Column(String(150), nullable=False)
 
@@ -318,7 +402,7 @@ class OrderItem(Base):
 
     created_at = Column(
         DateTime(timezone=True),
-        server_default=func.now()
+        default=get_ist_time,
     )
 
     __table_args__ = (
@@ -357,9 +441,16 @@ class Payment(Base):
 
     amount = Column(Numeric(10, 2), nullable=False)
 
+
     payment_method = Column(
         String(30),
         nullable=False
+    )
+    
+    business_date = Column(
+        Date,
+        nullable=True,
+        index=True
     )
 
     created_at = Column(

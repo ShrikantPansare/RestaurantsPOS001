@@ -1,19 +1,22 @@
 
 from fastapi import APIRouter, Depends, HTTPException, status
-from app.utils.prefix_generator import generate_prefix
 from sqlalchemy.orm import Session
 
+from app.utils.prefix_generator import generate_prefix
 from app.database import get_db
 from app.models import Restaurant, User, RestaurantTable
+
 from app.schemas import (
     RegisterRequest,
     LoginRequest,
     AuthResponse
 )
+
 from app.security import (
     hash_password,
     verify_password,
-    create_token
+    create_token,
+    get_current_user
 )
 
 router = APIRouter(
@@ -22,7 +25,10 @@ router = APIRouter(
 )
 
 
+# ==========================================
 # REGISTER RESTAURANT AND OWNER
+# ==========================================
+
 @router.post(
     "/register",
     response_model=AuthResponse,
@@ -32,7 +38,7 @@ def register(
     data: RegisterRequest,
     db: Session = Depends(get_db)
 ):
-    email = str(data.email).lower()
+    email = str(data.email).strip().lower()
 
     # Check whether email already exists
     existing_user = db.query(User).filter(
@@ -58,14 +64,15 @@ def register(
 
         db.add(restaurant)
         db.flush()
-        # Automatically create 30 default restaurant tables
+
+        # Create 30 default restaurant tables
         default_tables = [
             RestaurantTable(
                 restaurant_id=restaurant.id,
                 table_number=str(i)
             )
             for i in range(1, 31)
-        ]       
+        ]
 
         db.add_all(default_tables)
 
@@ -83,7 +90,7 @@ def register(
         db.commit()
         db.refresh(user)
 
-        # Generate login token
+        # Generate JWT token
         access_token = create_token(
             {
                 "sub": str(user.id),
@@ -103,7 +110,10 @@ def register(
         raise
 
 
+# ==========================================
 # USER LOGIN
+# ==========================================
+
 @router.post(
     "/login",
     response_model=AuthResponse
@@ -112,33 +122,64 @@ def login(
     data: LoginRequest,
     db: Session = Depends(get_db)
 ):
-    email = str(data.email).lower()
+    email = str(data.email).strip().lower()
 
+    # Find user
     user = db.query(User).filter(
         User.email == email
     ).first()
 
+    # Diagnostic: User not found
     if not user:
+        print("DEBUG: USER NOT FOUND")
+        print("DEBUG: LOGIN EMAIL:", repr(email))
+
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail="Invalid email or password"
         )
 
-    if not verify_password(
-        data.password,
-        user.password_hash
-    ):
+
+    # Diagnostic: Password hash format
+    if user.password_hash:
+        if "$" in user.password_hash:
+            hash_parts = user.password_hash.split("$")
+            hash_type = hash_parts[1] if len(hash_parts) > 1 else "Unknown"
+        else:
+            hash_type = "Other format"
+
+        print("DEBUG: PASSWORD HASH TYPE:", hash_type)
+
+    # Verify password
+    try:
+        password_valid = verify_password(
+            data.password,
+            user.password_hash
+        )
+    except Exception as e:
+        print("DEBUG: PASSWORD VERIFICATION ERROR:", type(e).__name__)
+
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail="Invalid email or password"
         )
 
+    print("DEBUG: PASSWORD VALID:", password_valid)
+
+    if not password_valid:
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Invalid email or password"
+        )
+
+    # Check account status
     if not user.is_active:
         raise HTTPException(
             status_code=status.HTTP_403_FORBIDDEN,
             detail="Your account is inactive"
         )
 
+    # Generate JWT token
     access_token = create_token(
         {
             "sub": str(user.id),
@@ -147,6 +188,8 @@ def login(
         60
     )
 
+    print("DEBUG: LOGIN SUCCESSFUL")
+
     return {
         "access_token": access_token,
         "token_type": "bearer",
@@ -154,13 +197,13 @@ def login(
     }
 
 
+# ==========================================
 # GET CURRENT LOGGED-IN USER
+# ==========================================
+
 @router.get("/me")
 def get_my_profile(
-    current_user=Depends(__import__(
-        "app.security",
-        fromlist=["get_current_user"]
-    ).get_current_user)
+    current_user: User = Depends(get_current_user)
 ):
     return {
         "id": current_user.id,

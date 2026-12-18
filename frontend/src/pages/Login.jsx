@@ -1,5 +1,5 @@
+
 import { useState } from "react";
-import { Link } from "react-router-dom";
 import api from "../services/api";
 
 export default function Login({ onLogin }) {
@@ -32,7 +32,24 @@ export default function Login({ onLogin }) {
   return (
     <div className="auth-page">
       <form className="auth-card" onSubmit={handleSubmit}>
-        <div className="auth-logo">R</div>
+
+        {/* HishobMitra Application Branding */}
+        <div className="auth-brand">
+          <img
+            src="/hishobmitra-symbol.webp"
+            alt="HishobMitra Logo"
+            className="auth-brand-icon"
+          />
+
+          <div className="auth-brand-text">
+            <div className="auth-brand-name">
+              <span>Hishob</span><span className="brand-orange">Mitra</span>
+            </div>
+            <div className="auth-brand-tagline">
+              RESTRO & CAFE MANAGEMENT
+            </div>
+          </div>
+        </div>
 
         <h1>Welcome back</h1>
         <p>Sign in to manage your restaurant</p>
@@ -61,10 +78,6 @@ export default function Login({ onLogin }) {
           {loading ? "Signing in..." : "Sign in"}
         </button>
 
-        {/* for register user  */}
-        {/* <div className="auth-footer">
-          Don't have an account? <Link to="/register">Register</Link>
-        </div> */}
       </form>
     </div>
   );

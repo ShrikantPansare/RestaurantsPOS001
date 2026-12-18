@@ -1,7 +1,7 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.database import Base, engine
+# from app.database import Base, engine
 from app import models
 
 from app.routers import auth, sales_security
@@ -13,7 +13,7 @@ from app.routers import sales
 from app.routers import expenses, inventory
 from app.routers import settings
 
-Base.metadata.create_all(bind=engine)
+# Base.metadata.create_all(bind=engine)
 
 app = FastAPI(
     title="Restaurant Management System",

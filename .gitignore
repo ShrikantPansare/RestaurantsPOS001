@@ -27,3 +27,7 @@ dist/
 .vscode/
 .DS_Store
 Thumbs.db
+
+# Runtime uploaded files
+backend/uploads/
+backend/database_backup/

@@ -43,6 +43,8 @@ export default function Header({
   restaurantName,
   logoUrl,
   onLogout,
+  selectedBusinessDate,
+  setSelectedBusinessDate,
 }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const menuRef = useRef(null);
@@ -77,7 +79,7 @@ export default function Header({
     setMenuOpen(false);
   }
 
-  function getLocalDate() {
+ /* function getLocalDate() {
     const date = new Date();
 
     const year = date.getFullYear();
@@ -86,7 +88,7 @@ export default function Header({
 
     return `${year}-${month}-${day}`;
   }
-
+*/
   const homeActive =
     activePage === "tables" ||
     activePage === "new-order";
@@ -224,10 +226,17 @@ export default function Header({
         </div>
 
         {/* Date */}
-        <div className="navbar-date">
-          <span>📅</span>
-          {getLocalDate()}
-        </div>
+        {/* Business Date */}
+<div className="navbar-date">
+  <span>📅</span>
+
+  <input
+    type="date"
+    value={selectedBusinessDate}
+    onChange={(e) => setSelectedBusinessDate(e.target.value)}
+    aria-label="Select business date"
+  />
+</div>
 
       </div>
     </header>

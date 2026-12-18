@@ -1,5 +1,4 @@
-
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import {
   Routes,
   Route,
@@ -38,6 +37,22 @@ const pageTitles = {
 function MainApplication({ user, onLogout }) {
   const [activePage, setActivePage] = useState("tables");
   const [selectedTable, setSelectedTable] = useState(null);
+  const [selectedBusinessDate, setSelectedBusinessDate] = useState(
+  () =>
+    new Intl.DateTimeFormat("en-CA", {
+      timeZone: "Asia/Kolkata",
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+    }).format(new Date())
+);
+  const [showBusinessDatePrompt, setShowBusinessDatePrompt] =
+    useState(false);
+
+  const [businessDateDraft, setBusinessDateDraft] =
+    useState(selectedBusinessDate);
+
+  const businessDatePromptChecked = useRef(false);
 
   const [branding, setBranding] = useState({
     restaurant_name: "Restaurant POS",
@@ -51,6 +66,7 @@ function MainApplication({ user, onLogout }) {
   const [unlockError, setUnlockError] = useState("");
   const [unlocking, setUnlocking] = useState(false);
   const [logoVersion, setLogoVersion] = useState(Date.now());
+  
 
   useEffect(() => {
     api.get("/restaurant/branding")
@@ -124,6 +140,38 @@ function MainApplication({ user, onLogout }) {
     }
   }
 
+function handleInitialTablesLoaded(tableData) {
+  if (businessDatePromptChecked.current) return;
+
+  businessDatePromptChecked.current = true;
+
+  const activeTables = tableData.filter(
+    (table) => table.is_active
+  );
+
+  const allTablesEmpty =
+    activeTables.length > 0 &&
+    activeTables.every(
+      (table) => table.status === "Available"
+    );
+
+  if (allTablesEmpty) {
+    setBusinessDateDraft(selectedBusinessDate);
+    setShowBusinessDatePrompt(true);
+  }
+}
+
+function continueWithPreviousDate() {
+  setShowBusinessDatePrompt(false);
+}
+
+function changeDateAndContinue() {
+  if (!businessDateDraft) return;
+
+  setSelectedBusinessDate(businessDateDraft);
+  setShowBusinessDatePrompt(false);
+}
+
   
 function renderPage() {
   if (activePage === "dashboard") {
@@ -153,6 +201,7 @@ function renderPage() {
           setSelectedTable(table);
           setActivePage("new-order");
         }}
+        onInitialTablesLoaded={handleInitialTablesLoaded}
       />
     );
   }
@@ -173,6 +222,7 @@ function renderPage() {
     return selectedTable ? (
       <Order
         table={selectedTable}
+        businessDate={selectedBusinessDate}
         onBack={() => navigateTo("tables")}
         onOrderSettled={() => {
           setSelectedTable(null);
@@ -185,6 +235,7 @@ function renderPage() {
           setSelectedTable(table);
           setActivePage("new-order");
         }}
+        onInitialTablesLoaded={handleInitialTablesLoaded}
       />
     );
   }
@@ -228,6 +279,8 @@ function renderPage() {
     return (
       <Sales
         branding={branding}
+        businessDate={selectedBusinessDate}
+        setSelectedBusinessDate={setSelectedBusinessDate}
         onLock={() => {
           sessionStorage.removeItem("sales_access_token");
           setActivePage("sales");
@@ -264,6 +317,8 @@ function renderPage() {
           pageTitle={pageTitles[activePage] || "Dashboard"}
           activePage={activePage}
           onNavigate={navigateTo}
+          selectedBusinessDate={selectedBusinessDate}
+          setSelectedBusinessDate={setSelectedBusinessDate}
           restaurantName={branding.restaurant_name}
           logoUrl={
             branding.logo_url
@@ -274,8 +329,60 @@ function renderPage() {
         />
 
         <div className="page-content">
-          {renderPage()}
-        </div>
+  {renderPage()}
+</div>
+
+{showBusinessDatePrompt && (
+  <div className="business-date-overlay">
+    <div className="business-date-modal">
+
+      <div className="business-date-modal-header">
+        <h2>Select Business Date</h2>
+      </div>
+
+      <div className="business-date-modal-body">
+
+        <p>
+          All tables are empty. Choose how to continue your
+          business date.
+        </p>
+
+        <input
+          type="date"
+          value={businessDateDraft}
+          onChange={(e) =>
+            setBusinessDateDraft(e.target.value)
+          }
+          className="business-date-picker"
+        />
+
+        <button
+          type="button"
+          className="business-date-previous-btn"
+          onClick={continueWithPreviousDate}
+        >
+          Continue with Previous Date
+        </button>
+
+        <button
+          type="button"
+          className="business-date-change-btn"
+          onClick={changeDateAndContinue}
+          disabled={!businessDateDraft}
+        >
+          Change Date & Continue
+        </button>
+
+        <small>
+          Choose whether to keep the previous business date
+          or change it. No payment history export is performed.
+        </small>
+
+      </div>
+
+    </div>
+  </div>
+)}
 
       </main>
     </div>

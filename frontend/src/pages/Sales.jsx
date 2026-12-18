@@ -4,9 +4,12 @@ import { salesApi } from "../services/api";
 import "./Sales.css";
 
 function todayString() {
-  const now = new Date();
-  const offset = now.getTimezoneOffset() * 60000;
-  return new Date(now.getTime() - offset).toISOString().slice(0, 10);
+  return new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Asia/Kolkata",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit"
+  }).format(new Date());
 }
 
 function money(value) {
@@ -23,11 +26,17 @@ function formatDate(value) {
   return `${day}-${month}-${year}`;
 }
 
-export default function Sales({ onLock, branding }) {
+export default function Sales({ onLock, branding, businessDate, setSelectedBusinessDate, }) {
   const [period, setPeriod] = useState(null);
-  const [reportDate, setReportDate] = useState(todayString());
+  const reportDate = businessDate;
   const [report, setReport] = useState(null);
   const [selectedBill, setSelectedBill] = useState(null);
+  const [customStartDate, setCustomStartDate] = useState(
+  businessDate || todayString()
+);
+const [customEndDate, setCustomEndDate] = useState(
+  businessDate || todayString()
+);
 
   const [loading, setLoading] = useState(false);
   const [billLoading, setBillLoading] = useState(false);
@@ -36,7 +45,8 @@ export default function Sales({ onLock, branding }) {
   const periodLabels = {
     daily: "Daily Report",
     weekly: "Weekly Report",
-    monthly: "Monthly Report"
+    monthly: "Monthly Report",
+    custom: "Custom Date Range Report"
   };
 
   async function loadReport(selectedPeriod, selectedDate = reportDate) {
@@ -73,11 +83,56 @@ export default function Sales({ onLock, branding }) {
     }
   }
 
-  useEffect(() => {
-    if (period) {
-      loadReport(period, reportDate);
+  async function loadCustomReport() {
+  if (!customStartDate || !customEndDate) {
+    setError("Please select both dates.");
+    return;
+  }
+
+  if (customStartDate > customEndDate) {
+    setError("From Date cannot be after To Date.");
+    return;
+  }
+
+  setLoading(true);
+  setError("");
+  setReport(null);
+
+  try {
+    const response = await salesApi.get(
+      "/sales/custom-range",
+      {
+        params: {
+          start_date: customStartDate,
+          end_date: customEndDate
+        }
+      }
+    );
+
+    setReport(response.data);
+  } catch (err) {
+    if (
+      err.response?.status === 401 ||
+      err.response?.status === 403
+    ) {
+      onLock();
+      return;
     }
-  }, [period, reportDate]);
+
+    setError(
+      err.response?.data?.detail ||
+      "Unable to load custom sales report."
+    );
+  } finally {
+    setLoading(false);
+  }
+}
+
+  useEffect(() => {
+  if (period && period !== "custom" && reportDate) {
+    loadReport(period, reportDate);
+  }
+}, [period, reportDate]);
 
   async function showBill(orderId) {
     setBillLoading(true);
@@ -120,6 +175,7 @@ export default function Sales({ onLock, branding }) {
       "Items Count",
       "Subtotal",
       "Discount",
+      "Round Off",
       "Tax",
       "Total Amount",
       "Payment Method",
@@ -146,6 +202,7 @@ export default function Sales({ onLock, branding }) {
       bill.items_count,
       bill.subtotal,
       bill.discount,
+      bill.round_off,
       bill.tax,
       bill.total,
       bill.payment_method,
@@ -256,27 +313,32 @@ export default function Sales({ onLock, branding }) {
 
           <div className="bill-total-section">
 
-            <div>
-              <span>Subtotal</span>
-              <strong>{money(selectedBill.subtotal)}</strong>
-            </div>
+  <div>
+    <span>Subtotal</span>
+    <strong>{money(selectedBill.subtotal)}</strong>
+  </div>
 
-            <div>
-              <span>Discount</span>
-              <strong>{money(selectedBill.discount)}</strong>
-            </div>
+  <div>
+    <span>Discount</span>
+    <strong>{money(selectedBill.discount)}</strong>
+  </div>
 
-            <div>
-              <span>Tax</span>
-              <strong>{money(selectedBill.tax)}</strong>
-            </div>
+  <div>
+    <span>Round Off</span>
+    <strong>{money(selectedBill.round_off)}</strong>
+  </div>
 
-            <div className="bill-final-total">
-              <span>Grand Total</span>
-              <strong>{money(selectedBill.total)}</strong>
-            </div>
+  <div>
+    <span>Tax</span>
+    <strong>{money(selectedBill.tax)}</strong>
+  </div>
 
-          </div>
+  <div className="bill-final-total">
+    <span>Grand Total</span>
+    <strong>{money(selectedBill.total)}</strong>
+  </div>
+
+</div>
 
           <div className="bill-payment-info">
             <span>Payment Method</span>
@@ -362,19 +424,62 @@ export default function Sales({ onLock, branding }) {
 
           <div className="sales-filter">
 
-            <label htmlFor="report-date">
-              Select Date
-            </label>
+  {period === "custom" ? (
+    <>
+      <div>
+        <label htmlFor="custom-start-date">
+          From Date
+        </label>
 
-            <input
-              id="report-date"
-              type="date"
-              value={reportDate}
-              onChange={(e) => setReportDate(e.target.value)}
-              max={todayString()}
-            />
+        <input
+          id="custom-start-date"
+          type="date"
+          value={customStartDate}
+          onChange={(e) => setCustomStartDate(e.target.value)}
+          max={todayString()}
+        />
+      </div>
 
-          </div>
+      <div>
+        <label htmlFor="custom-end-date">
+          To Date
+        </label>
+
+        <input
+          id="custom-end-date"
+          type="date"
+          value={customEndDate}
+          onChange={(e) => setCustomEndDate(e.target.value)}
+          min={customStartDate}
+          max={todayString()}
+        />
+      </div>
+
+      <button
+        className="sales-export-btn"
+        onClick={loadCustomReport}
+        disabled={loading || !customStartDate || !customEndDate}
+      >
+        Search
+      </button>
+    </>
+  ) : (
+    <>
+      <label htmlFor="report-date">
+        Select Date
+      </label>
+
+      <input
+        id="report-date"
+        type="date"
+        value={reportDate}
+        onChange={(e) => setSelectedBusinessDate(e.target.value)}
+        max={todayString()}
+      />
+    </>
+  )}
+
+</div>
 
         </div>
 
@@ -405,6 +510,10 @@ export default function Sales({ onLock, branding }) {
                 <span>Card Collection</span>
                 <h3>{money(report.payment_summary.card)}</h3>
               </div>
+              <div className="sales-stat-card">
+                <span>Other Collection</span>
+                <h3>{money(report.payment_summary.other)}</h3>
+              </div>
 
               <div className="sales-stat-card">
                 <span>Total Bills</span>
@@ -421,7 +530,11 @@ export default function Sales({ onLock, branding }) {
 
                 <div>
                   <h3>
-                    {period === "daily" ? "Today's Bills" : "Bills"}
+                    {period === "daily"
+  ? "Today's Bills"
+  : period === "custom"
+    ? "Bills in Selected Date Range"
+    : "Bills"}
                   </h3>
 
                   <p>
@@ -585,6 +698,12 @@ export default function Sales({ onLock, branding }) {
             title: "Monthly Reports",
             description: "View monthly revenue and bill history",
             icon: "📈"
+          },
+          {
+            key: "custom",
+            title: "Custom Date Range",
+            description: "Search sales between any two dates",
+            icon: "📆"
           }
         ].map((item) => (
           <button
